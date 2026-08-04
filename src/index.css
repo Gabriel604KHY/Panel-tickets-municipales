@@ -1,0 +1,183 @@
+:root {
+  font-family:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f2f5f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(31, 111, 235, 0.13),
+      transparent 35%
+    ),
+    #f2f5f9;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(100%, 450px);
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #e4e9f0;
+  border-radius: 22px;
+  box-shadow: 0 22px 60px rgba(27, 43, 75, 0.13);
+}
+
+.login-logo {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  place-items: center;
+  color: #ffffff;
+  font-size: 29px;
+  background: #1769e0;
+  border-radius: 18px;
+}
+
+.login-eyebrow,
+.dashboard-eyebrow {
+  margin-bottom: 6px;
+  color: #1769e0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-card h1 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.form-control,
+.input-group-text {
+  min-height: 48px;
+}
+
+.btn {
+  min-height: 46px;
+  font-weight: 700;
+}
+
+.dashboard-page {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 42px 0;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+}
+
+.welcome-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 28px;
+  margin-bottom: 26px;
+  background: #ffffff;
+  border: 1px solid #e4e9f0;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(27, 43, 75, 0.08);
+}
+
+.welcome-card h2 {
+  margin-bottom: 5px;
+  font-weight: 800;
+}
+
+.welcome-icon {
+  display: grid;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  color: #1769e0;
+  font-size: 30px;
+  background: #eaf2ff;
+  border-radius: 18px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e4e9f0;
+  border-radius: 18px;
+  box-shadow: 0 10px 28px rgba(27, 43, 75, 0.06);
+}
+
+.dashboard-card > i {
+  color: #1769e0;
+  font-size: 30px;
+}
+
+.dashboard-card h3 {
+  margin-top: 18px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.dashboard-card p {
+  margin-bottom: 0;
+  color: #687386;
+}
+
+@media (max-width: 760px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-card {
+    align-items: flex-start;
+  }
+}
