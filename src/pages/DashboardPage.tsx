@@ -8,6 +8,10 @@ export default function DashboardPage() {
   const navigate = useNavigate();
   const { usuario, logout } = useAuth();
 
+  const puedeVerIndicadores =
+    usuario?.role === "administrador" ||
+    usuario?.role === "supervisor";
+
   async function cerrarSesion() {
     await logout();
 
@@ -60,7 +64,10 @@ export default function DashboardPage() {
       </section>
 
       <section className="dashboard-grid">
-        <article className="dashboard-card">
+        <Link
+          to="/tickets"
+          className="dashboard-card dashboard-link"
+        >
           <i className="bi bi-ticket-perforated" />
 
           <h3>Mis tickets</h3>
@@ -68,7 +75,7 @@ export default function DashboardPage() {
           <p>
             Revisa las solicitudes municipales registradas.
           </p>
-        </article>
+        </Link>
 
         <Link
           to="/tickets/nuevo"
@@ -83,15 +90,30 @@ export default function DashboardPage() {
           </p>
         </Link>
 
-        <article className="dashboard-card">
-          <i className="bi bi-graph-up-arrow" />
+        {puedeVerIndicadores ? (
+          <Link
+            to="/indicadores"
+            className="dashboard-card dashboard-link"
+          >
+            <i className="bi bi-graph-up-arrow" />
 
-          <h3>Indicadores</h3>
+            <h3>Indicadores</h3>
 
-          <p>
-            Consulta información e indicadores municipales.
-          </p>
-        </article>
+            <p>
+              Consulta información económica actualizada.
+            </p>
+          </Link>
+        ) : (
+          <article className="dashboard-card dashboard-disabled">
+            <i className="bi bi-lock-fill" />
+
+            <h3>Indicadores</h3>
+
+            <p>
+              Disponible para administradores y supervisores.
+            </p>
+          </article>
+        )}
       </section>
     </main>
   );

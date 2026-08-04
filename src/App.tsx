@@ -6,8 +6,10 @@ import {
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardPage from "./pages/DashboardPage";
+import IndicatorsPage from "./pages/IndicatorsPage";
 import LoginPage from "./pages/LoginPage";
 import NewTicketPage from "./pages/NewTicketPage";
+import TicketsPage from "./pages/TicketsPage";
 
 export default function App() {
   return (
@@ -27,10 +29,33 @@ export default function App() {
       />
 
       <Route
+        path="/tickets"
+        element={
+          <ProtectedRoute>
+            <TicketsPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
         path="/tickets/nuevo"
         element={
           <ProtectedRoute>
             <NewTicketPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/indicadores"
+        element={
+          <ProtectedRoute
+            rolesPermitidos={[
+              "administrador",
+              "supervisor",
+            ]}
+          >
+            <IndicatorsPage />
           </ProtectedRoute>
         }
       />
